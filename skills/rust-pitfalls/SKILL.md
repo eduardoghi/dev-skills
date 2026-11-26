@@ -102,3 +102,39 @@ if the type were expensive to drop. Swapping the allocator for one run tells the
 
 Send across the thread what is cheap to free. Serializing on the thread that built the tree and
 sending the bytes, one allocation, removed the cost without changing the allocator.
+
+## Forwarding a Windows command line through `args()`
+
+An argument such as `-dir:"C:\Program\"` doesn't survive `std::env::args()` followed by
+`Command::arg`. Windows splits the command line with the `CommandLineToArgvW` rules, where `\"` is a
+literal quote, so the parsed argument ends in `"` and swallows the next one. `Command` then quotes it
+again by the same rules, and the child gets something else. Paths that end in a backslash are the
+common case, and a test with `C:\Program` without the trailing backslash passes.
+
+A launcher that hands its arguments to another program has to forward the raw text. Read it with
+`GetCommandLineW`, drop the program name and pass the rest unchanged:
+
+```rust
+use std::os::windows::process::CommandExt;
+
+std::process::Command::new(exe)
+    .raw_arg(rest_of_command_line)
+    .spawn()?;
+```
+
+## Opening a path under a user-writable folder from a privileged process
+
+`FILE_FLAG_OPEN_REPARSE_POINT` only stops at the last component. A junction in the middle of the path
+is followed during the open, and through the object manager namespace it can lead to `\\host\share`,
+so a service running as SYSTEM authenticates to a host the user chose before any check of the handle
+runs. Validating the handle afterwards, by its final path or its attributes, comes too late for that.
+
+Checking each folder first and then opening by name leaves a race, and holding the folders open
+doesn't close it. `OpenOptions` on Windows shares delete by default, and even without
+`FILE_SHARE_DELETE` an empty folder can be turned into a junction in place.
+
+Open only the root by path. Open each component after it by name relative to the handle of the
+previous one, with `NtCreateFile`, `OBJECT_ATTRIBUTES.RootDirectory` set to that handle and
+`FILE_OPEN_REPARSE_POINT`, and check the attributes of every handle you get. A folder that becomes a
+junction after it was opened isn't crossed, because the next open starts from the handle and not
+from the path.
