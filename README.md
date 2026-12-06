@@ -46,14 +46,12 @@ The hooks need Python 3, and `workflow-secrets` also needs PyYAML.
   terms you know are sensitive and another extracted from the private material the code was
   written against.
 
-## Suggested CLAUDE.md rules
+## Suggested CLAUDE.md rule
 
-`examples/claude-md-rules.md` holds rules that are not checks, to paste into your own `CLAUDE.md`,
-where Claude reads them in every session. One keeps comments and docs about the code as it is now,
-with the history of a change in its commit message and a long explanation in one place instead of
-copies that drift apart. Another makes it check whether a drive is an SSD or an HDD before
-proposing it for environments, models and caches, instead of picking the one with the most free
-space.
+`examples/claude-md-rules.md` holds a rule that is not a check, to paste into your own `CLAUDE.md`,
+where Claude reads it in every session. It keeps comments and docs about the code as it is now, with
+the history of a change in its commit message and a long explanation in one place instead of copies
+that drift apart.
 
 ## Tests
 
