@@ -1,6 +1,7 @@
-# Suggested CLAUDE.md rule
+# Suggested CLAUDE.md rules
 
-A rule to paste into your own `CLAUDE.md` (the global `~/.claude/CLAUDE.md`, or a project's).
+Rules to paste into your own `CLAUDE.md` (the global `~/.claude/CLAUDE.md`, or a project's). Each
+section stands on its own, so take only the ones you want.
 
 ## Comments and documentation
 
@@ -16,3 +17,14 @@ A rule to paste into your own `CLAUDE.md` (the global `~/.claude/CLAUDE.md`, or 
   needed to understand or reproduce the behavior.
 - When changing a behavior, update in the same change the explanations and references that no
   longer match the implementation.
+
+## Library documentation
+
+Check Context7 before answering about the APIs, configuration, commands or migrations of external
+libraries, frameworks and SDKs, or before introducing a use the project doesn't have yet. Use the
+documentation of the version the project uses and, in a migration, also that of the target version.
+If it is unavailable or not enough, check the official documentation or the dependency's source code.
+
+Equivalent uses that already exist in the project don't need a check, except when investigating a
+problem related to them or migrating to another version. Don't check documentation for tasks that
+don't depend on external APIs.
