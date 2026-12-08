@@ -28,3 +28,13 @@ If it is unavailable or not enough, check the official documentation or the depe
 Equivalent uses that already exist in the project don't need a check, except when investigating a
 problem related to them or migrating to another version. Don't check documentation for tasks that
 don't depend on external APIs.
+
+## Tests
+
+- Don't use execution time as a performance criterion in automated tests. Time limits are fine to keep a
+  test from hanging or to check timing behavior of the system, with room for differences between
+  environments.
+- To check algorithmic complexity, prefer counting operations at different input sizes. Measure
+  performance by time only in a controlled environment.
+- When waiting for asynchronous work, wait for the condition instead of an arbitrary delay.
+- When testing behavior that depends on the date or time, prefer a controlled clock over the real one.

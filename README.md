@@ -53,7 +53,8 @@ where Claude reads them in every session. One keeps comments and docs about the 
 with the history of a change in its commit message and a long explanation in one place instead of
 copies that drift apart. Another makes Claude check the documentation of the version the project
 uses before it answers about a library's API, configuration or commands, or introduces a use the
-project doesn't have yet. A use the project already has serves as the reference instead.
+project doesn't have yet. A use the project already has serves as the reference instead. A third keeps
+automated tests independent of machine performance, timing variability, and the system clock.
 
 ## Tests
 
